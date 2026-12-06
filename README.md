@@ -86,9 +86,12 @@ python backend/app.py
 pip install -r backend/requirements-dev.txt
 python -m pytest backend           # 47 项接口测试：T01–T14 + 志愿者端 + 越权
 python database/test_constraints.py  # 15 项数据库约束测试
+python scripts/frontend_check.py     # 需要 Node.js 18+，运行静态检查与双端模拟
 ```
 
 测试用例与结果见 `docs/04_测试报告.md`。
+
+前端模拟使用临时数据库、自动选择的本机端口，并把种子数据和 API 时钟固定在当天 10:20；不会操作开发数据库。Windows 文件读取显式使用 UTF-8。推送及 PR 会通过 GitHub Actions 自动运行上述三组检查。
 
 ## 6. 协作与文件所有权
 

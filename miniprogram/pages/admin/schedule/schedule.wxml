@@ -43,15 +43,15 @@
       <text class="section-title">报名意向</text>
       <text class="section-note">志愿者自己提交，安排即视为通过</text>
     </view>
-    <view wx:for="{{applications}}" wx:key="application_id" class="row">
+    <view wx:for="{{applications}}" wx:for-item="app" wx:key="application_id" class="row">
       <view class="row-main">
-        <view class="row-title">{{item.name}} <text class="muted small num">{{item.student_no}}</text></view>
-        <view class="row-sub">{{item.skill || '未填写技能'}}</view>
-        <view class="chips"><text class="chip {{item.status === 'PENDING' ? '' : 'chip-grey'}}">{{item.statusText}}</text></view>
+        <view class="row-title">{{app.name}} <text class="muted small num">{{app.student_no}}</text></view>
+        <view class="row-sub">{{app.skill || '未填写技能'}}</view>
+        <view class="chips"><text class="chip {{app.status === 'PENDING' ? '' : 'chip-grey'}}">{{app.statusText}}</text></view>
       </view>
-      <view class="row-side" wx:if="{{item.status === 'PENDING' && shift.phase !== 'ended'}}">
-        <view class="btn btn-quiet" hover-class="btn-hover" data-id="{{item.application_id}}" data-name="{{item.name}}" bindtap="reject">拒绝</view>
-        <view class="btn" hover-class="btn-hover" data-id="{{item.volunteer_id}}" data-name="{{item.name}}" bindtap="assign">安排</view>
+      <view class="row-side" wx:if="{{app.status === 'PENDING' && shift.phase !== 'ended'}}">
+        <view class="btn btn-quiet" hover-class="btn-hover" data-id="{{app.application_id}}" data-name="{{app.name}}" bindtap="reject">拒绝</view>
+        <view class="btn" hover-class="btn-hover" data-id="{{app.volunteer_id}}" data-name="{{app.name}}" bindtap="assign">安排</view>
       </view>
     </view>
   </view>
